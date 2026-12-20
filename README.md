@@ -44,7 +44,7 @@ python -m http.server 8000 --bind 127.0.0.1
 | [assets/showcase/](assets/showcase/) | Архитектура, редакционный портрет и наушники для демонстраций. |
 | [assets/preview.jpg](assets/preview.jpg) и [assets/showcase.jpg](assets/showcase.jpg) | Снимки главного экрана и витрины. Первый также используется при отправке ссылки. |
 
-**Перед приёмом заявок** замените заглушки `https://t.me/` и `mailto:hello@example.com` на рабочие контакты. Кнопка GitHub ведёт в [профиль anknv555](https://github.com/anknv555).
+**Перед приёмом заявок** замените заглушки `https://t.me/` и `mailto:hello@example.com` на рабочие контакты.
 
 ## Управление
 
