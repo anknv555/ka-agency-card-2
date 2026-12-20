@@ -374,21 +374,6 @@ footer h2 { font-size: clamp(3rem, 10.1vw, 15rem) }
 .socials a { font-size: clamp(1rem, 1.5vw, 1.7rem) }
 .footline { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-block: 35px }
 .footline small { color: var(--muted); font-size: .93rem }
-.pointer { display: none }
-@media (hover: hover) and (pointer: fine) {
-  .cursor, .cursor :is(a, button, summary, #chrome) { cursor: none }
-  .cursor .pointer { display: block; position: fixed; top: 0; left: 0; z-index: 30; pointer-events: none; mix-blend-mode: difference }
-  .pointer i, .pointer b { position: absolute; top: 0; left: 0; border-radius: 50%; translate: -50% -50% }
-  .pointer i { width: 5px; height: 5px; background: white }
-  .pointer b { width: 34px; height: 34px; border: 1px solid #ffffffb0; transition: scale .25s, background .25s }
-  .pointer.over b { scale: 1.6; background: #ffffff20 }
-  .pointer.down b { scale: .75 }
-}
-
-@media (hover:hover) and (pointer:fine) {
-  .pointer.preview b { scale:1.75; border-color:#fff }
-  .pointer.over b { scale:1.45 }
-}
 @media (prefers-reduced-motion:no-preference) {
   .motion .story::after { content:""; display:block; height:clamp(145px,28svh,360px) }
   .motion .word>span { transform:translateY(120%); transition:transform 1s var(--curve); transition-delay:calc(.07s * var(--n)) }

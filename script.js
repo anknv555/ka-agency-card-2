@@ -8,8 +8,6 @@
   const tau = Math.PI * 2;
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const lerp = (a, b, amount) => a + (b - a) * amount;
-  const mouse = { x: 0, y: 0, ringX: 0, ringY: 0 };
-  const pointer = $('.pointer');
   const hero = $('.hero');
   const chrome = $('#chrome');
   const cards = all('.person');
@@ -192,35 +190,6 @@
     sound.querySelector('span').textContent = enabled ? 'Звук вкл' : 'Звук выкл';
     chime(700);
   });
-  const activeItems = 'a, button, summary, input, canvas';
-  document.addEventListener('pointermove', event => {
-    if (!fine.matches || reduced.matches || event.pointerType !== 'mouse') return;
-    mouse.x = event.clientX;
-    mouse.y = event.clientY;
-    if (!root.classList.contains('cursor')) {
-      mouse.ringX = mouse.x;
-      mouse.ringY = mouse.y;
-      root.classList.add('cursor');
-    }
-    pointer.classList.toggle('preview', !!event.target.closest('.stage'));
-    pointer.classList.toggle('over', !!event.target.closest(activeItems));
-    wake();
-  });
-  document.addEventListener('pointerdown', () => pointer.classList.add('down'));
-  addEventListener('pointerup', () => pointer.classList.remove('down'));
-  const clearPointer = () => root.classList.remove('cursor');
-  document.addEventListener('pointerleave', clearPointer);
-  window.addEventListener('blur', clearPointer);
-  const dot = pointer.querySelector('i');
-  const ring = pointer.querySelector('b');
-  function updatePointer() {
-    if (!root.classList.contains('cursor')) return false;
-    mouse.ringX = lerp(mouse.ringX, mouse.x, .19);
-    mouse.ringY = lerp(mouse.ringY, mouse.y, .19);
-    dot.style.transform = 'translate3d(' + mouse.x + 'px,' + mouse.y + 'px,0)';
-    ring.style.transform = 'translate3d(' + mouse.ringX + 'px,' + mouse.ringY + 'px,0)';
-    return Math.hypot(mouse.ringX - mouse.x, mouse.ringY - mouse.y) > .1;
-  }
   all('a, summary, button').forEach(item => {
     item.addEventListener('pointerenter', () => { if (fine.matches) chime(460, .009); });
     if (item !== sound) item.addEventListener('click', () => chime(350));
@@ -679,7 +648,6 @@
     const delta = Math.min(2.4,(now-(last || now-16))*.06);
     last = now;
     if (dirty) trackScroll();
-    const cursorMoving = updatePointer();
     const motion = !reduced.matches;
     if (speed > 0) {
       speed = speed < .01 ? 0 : speed * .91;
@@ -693,14 +661,13 @@
       if (drawKnot) drawKnot(clock,angleX,angleY,travel);
       else chrome.style.transform = 'perspective(900px) rotateY('+angleX*.25+'rad) rotateX('+angleY*.25+'rad)';
     }
-    if (cursorMoving || speed > 0 || (motion && heroVisible)) wake();
+    if (speed > 0 || (motion && heroVisible)) wake();
   }
   new ResizeObserver(sizeCanvas).observe(chrome);
   addEventListener('scroll', () => { dirty = true; wake(); },{ passive:true });
   addEventListener('resize',sizeCanvas);
   document.addEventListener('visibilitychange', () => { last=0; wake(); });
   function settingsChanged() {
-    clearPointer();
     configureScroll();
     if (reduced.matches) transition?.progress(1);
     dirty = true;
