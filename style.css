@@ -336,17 +336,19 @@ summary:is(:hover,:focus-visible) .sample,details[open] .sample { opacity:1; tra
 .qty { display:flex; gap:1.6em; align-items:center; color:white; background:#102049; padding:.2em; border-radius:10em }
 .qty button { width:2.3em; height:2em; font-size:1.18em; border-radius:10em }
 .qty button:hover { background:#2f5bff }
-.festival { background:radial-gradient(ellipse at 70% 40%,#345cff,#1738bd 47%,#091747); color:#fff }
+.festival { display:flex; flex-direction:column; container-type:size; background:radial-gradient(ellipse at 70% 40%,#345cff,#1738bd 47%,#091747); color:#fff }
+/* On short screens let the space above the title shrink first, keeping the button clear of the ticker. */
+.festival::before { content:""; flex:0 1 27% }
 .festival .sim-top strong { font:400 1em Plex,monospace }
 .waves { position:absolute; width:49cqw; height:49cqw; left:63%; top:48%; transform:translate(-50%,-50%) rotate(-24deg); perspective:760px; translate:var(--px,0) var(--py,0); transition:translate .8s var(--curve) }
 .waves i { position:absolute; inset:0; border:.19cqw solid #dfe7ffbd; border-radius:50%; animation:loop 8s ease-in-out infinite alternate; animation-delay:calc(-1s * var(--i) * .095); transform:rotateX(63deg) rotateY(calc(var(--i) * 3deg)) }
 @keyframes loop { to { transform:rotateX(112deg) rotateY(calc(var(--i) * 4deg + 50deg)) rotateZ(50deg) } }
-.event-copy { position:absolute; left:5%; top:27% }
-.event-copy h3 { font-size:min(17cqw,23vh); font-weight:720; letter-spacing:-.085em; margin:0 0 .15em -.04em }
+.event-copy { position:relative; align-self:flex-start; flex:none; margin:0 5% clamp(32px,2.4cqw,38px) }
+.event-copy h3 { font-size:min(17cqw,23vh,45cqh); font-weight:720; letter-spacing:-.085em; margin:0 0 .15em -.04em }
 .event-copy sup { font:400 .21em Plex,monospace; letter-spacing:-.04em; vertical-align:top; margin-left:.3em }
-.event-strip { position:absolute; inset:auto 0 0; display:flex; padding:.68em 0; background:#060b1d; overflow:hidden }
+.event-strip { position:relative; flex:none; margin-top:auto; display:flex; padding:.68em 0; background:#060b1d; overflow:hidden }
 .event-strip div { width:max-content; white-space:pre; font-size:1.4em; animation:marquee 22s linear infinite }
-.lineup { font-size:clamp(1.6rem,min(4cqw,6vh),6rem); font-weight:540; letter-spacing:-.03em; margin-bottom:.45em; line-height:1.34; text-shadow:0 2px 25px #0e227b; animation:description .5s var(--curve) }
+.lineup { font-size:clamp(1.6rem,min(4cqw,6vh,11cqh),6rem); font-weight:540; letter-spacing:-.03em; margin-bottom:.45em; line-height:1.34; text-shadow:0 2px 25px #0e227b; animation:description .5s var(--curve) }
 .analytics { background:radial-gradient(ellipse at 70% 100%,#1b2a4e,#090d15 70%); padding:0 5% }
 .analytics .sim-top strong { display:flex; align-items:center; gap:.3em }
 .analytics .sim-top i { width:.85em; height:.85em; background:repeating-linear-gradient(90deg,#6086ff 0 20%,transparent 20% 39%); transform:skewX(-19deg) }
@@ -494,9 +496,9 @@ footer h2 { font-size: clamp(3rem, 10.1vw, 15rem) }
   .festival .sim-top strong { font-size:.74em; max-width:48% }
   .waves { width:102cqw; height:102cqw; top:50% }
   .waves i { border-width:1px }
-  .event-copy { top:38% }
-  .event-copy h3 { font-size:25cqw; margin-bottom:.28em }
-  .lineup { font-size:6.4cqw; margin-bottom:1em }
+  .festival::before { flex-basis:38% }
+  .event-copy h3 { font-size:min(25cqw,40cqh); margin-bottom:.28em }
+  .lineup { font-size:min(6.4cqw,10cqh); margin-bottom:1em }
   .board { inset:17% 4% 5%; padding:6% 4.5% }
   .chart-head button { padding:.6em }
   .chart-head h3 { font-size:1.07em }
