@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360">
+  <title>K&amp;A</title>
+  <rect width="360" height="360" rx="72" fill="#080909"/>
+  <g transform="translate(33 103)" fill="#f3f4f3">
+    <path d="M0 0H37V95Q121 44 204 0H294Q246 8 0 150Z"/>
+    <path d="M125 94 158 76 295 153H233Z"/>
+  </g>
+</svg>
