@@ -229,7 +229,7 @@ h1 { font-size: clamp(4.5rem,min(10vw,16vh),14rem); margin-left: -.04em; line-he
 h2 { font-size:clamp(3.2rem,7.25vw,10rem); letter-spacing:-.04em }
 .team { display:grid; grid-template-columns: repeat(2,1fr); gap: 4.5vw; width:84%; margin-inline:auto }
 .person { perspective: 1300px; min-width: 0 }
-.person:nth-child(2) { margin-top: 5vw }
+.person + .person { margin-top: 5vw }
 .portrait { position:relative; overflow:hidden; background:var(--surface); aspect-ratio:1/1.1; contain:layout style paint; transition:box-shadow .5s }
 .portrait::after { content:""; position:absolute; inset:0; border:2px solid var(--blue); opacity:0; transition:opacity .4s }
 .portrait picture { display:block; width:100%; height:100% }
@@ -380,39 +380,61 @@ summary:is(:hover,:focus-visible) .sample,details[open] .sample { opacity:1; tra
 .axis { color:#a3afc9; margin-top:.4em }
 .curve { stroke-dasharray:1; animation:plot 1.15s var(--curve) }
 @keyframes plot { from { stroke-dashoffset:1 } }
-.ticker { width: 100%; overflow: hidden; margin-top: clamp(85px, 11vw, 192px); user-select: none }
+.contact-frame { display:flex; flex-direction:column; position:relative }
+.ticker {
+  order:1; width:100%; overflow:hidden; user-select:none; pointer-events:none;
+  margin-top:auto; padding-block:clamp(14px,2.1svh,32px); border-top:1px solid var(--line);
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+}
 .ticker div { display: flex; width: max-content; animation: marquee 40s linear infinite }
-.ticker span { font-size: clamp(3.8rem, 8vw, 14rem); line-height: 1.1; font-weight: 540; white-space: pre; letter-spacing: -.035em }
+.ticker span { font-size:clamp(1.7rem,min(4.2vw,6.1svh),5rem); line-height:1.1; font-weight:540; white-space:pre; letter-spacing:-.035em }
 .ticker b { color: var(--blue); font-weight: 400 }
 @keyframes marquee { to { transform: translateX(-50%) } }
 /* The contact entrance must not extend the document or move the scroll end. */
 footer.chapter { contain:layout style paint }
 footer h2 { font-size: clamp(3rem, 10.1vw, 15rem) }
-.socials { display: flex; flex-wrap: wrap; gap: 13px; margin: clamp(35px, 4vw, 75px) 0 clamp(80px, 11vw, 200px) }
+.socials { display:flex; flex-wrap:wrap; gap:13px; margin:clamp(35px,4vw,75px) 0 clamp(44px,6vw,104px) }
 .socials a { font-size: clamp(1rem, 1.5vw, 1.7rem) }
-.footline { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-block: 35px }
+.footline { order:2; display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--line); padding-block:35px }
 .footline small { color: var(--muted); font-size: .93rem }
-/* JS adds these states only while the matching GSAP context is active.
-   Without JS or with reduced motion, all content starts fully readable. */
+/* Stage geometry only applies while the desktop GSAP context owns the pins.
+   In normal flow the wrappers have no box, including when JS is unavailable. */
+.film-slot, .film-surface { display:contents }
+.installation,.dial,.threads,.sheets { display:none; pointer-events:none }
 @media (prefers-reduced-motion:no-preference) {
-  /* Keep controls in the tab order while the entrance timeline is waiting. */
-  .keyboard.motion :is(.chapter,.service-frame,.contact-frame,.lead-cta,.hero-foot,.tab-row,.theatre,.services details,.socials,.footline) {
-    visibility:visible !important;
-  }
-  .keyboard.motion :is(.chapter,.service-frame,.contact-frame,.lead-cta,.hero-foot,.tab-row,.theatre,.services details,.socials,.footline):has(:focus-visible) {
-    opacity:1 !important; clip-path:none !important;
-  }
   .preparing :is(.hero-copy,.art,.hero-foot,[data-split],.rule,.reveal,.portrait) { opacity:0 }
-  .cinema .story::after { content:""; display:block; height:clamp(145px,28svh,360px) }
-  .cinema .ticker div { animation:none }
+  .cinema { --stage-head:max(86px,11svh); --stage-foot:max(16px,3svh); overflow-anchor:none }
+  .cinema .film-slot { display:flow-root; height:var(--step) }
+  .cinema .final-slot { height:calc(var(--hold) + 100svh) }
+  .cinema :is(.story,.chapter) {
+    position:relative; width:100%; max-width:none; height:100svh; margin:0; padding:0;
+    overflow:clip; contain:layout style paint; isolation:isolate; scroll-margin-top:0;
+  }
+  .cinema .hero { position:relative; height:100%; min-height:0 }
+  .cinema .film-surface {
+    display:block; position:absolute; inset:0; overflow:clip; background:var(--base);
+    padding:var(--stage-head) var(--edge) var(--stage-foot);
+  }
+  .cinema .film-surface > div { max-width:2050px; margin-inline:auto; transform-origin:center 46% }
+  .cinema .chapter .rule { margin-bottom:min(3.2vw,3.8svh); padding-top:min(16px,1.8svh) }
+  .cinema .section-head { margin-bottom:min(2.4vw,3.3svh) }
+  .cinema .section-head p { font-size:clamp(1rem,min(1.35vw,2.4svh),1.65rem) }
+  .cinema .chapter h2:not(#contact-title) { font-size:min(clamp(3.2rem,7.25vw,10rem),12.5svh) }
+  .cinema #about .rule { margin-bottom:2.2svh }
+  .cinema .team { width:min(84%,91svh); gap:min(4.5vw,7svh) }
+  .cinema .portrait { aspect-ratio:1 }
+  .cinema .person + .person { margin-top:min(4vw,5.5svh) }
   .cinema .portrait img { position:relative; inset:-6% auto auto -6%; width:112%; height:112%; scale:none }
-  .cinema .services details { transform-origin:left center }
-  /* Leave room for all four steps below the fixed navigation, even at 16:9. */
-  .cinema #services { min-height:100svh; padding-block:max(92px,12svh) 4svh }
+  .cinema figcaption { margin-top:min(20px,2svh) }
+  .cinema figcaption h3 { font-size:min(3.55vw,5.4svh) }
+  .cinema figcaption p { font-size:clamp(.94rem,min(1.25vw,2.1svh),1.4rem); margin-top:.4em }
   .cinema #services .rule { margin-bottom:min(5.2vw,5.6svh) }
-  .cinema #services h2 { font-size:min(clamp(3.2rem,7.25vw,10rem),12.5svh) }
-  .cinema .services { margin-top:min(4.7vw,5svh) }
+  .cinema .service-frame { display:flex; flex-direction:column; position:relative; height:100% }
+  .cinema .services { margin-top:min(4.7vw,5svh); min-height:0 }
+  .cinema .services details { transform-origin:left center }
   .cinema summary { font-size:min(clamp(1.95rem,4.2vw,6.4rem),7.1svh); padding-block:min(.62em,2.6svh) }
+  /* Longer expanded descriptions remain readable without moving any pins. */
+  .cinema .services:has(details[open]) { overflow-y:auto; scrollbar-width:thin; scrollbar-color:var(--navy) transparent }
   .cinema .services details::before {
     content:""; position:absolute; inset:auto 0 0; height:2px;
     background:var(--blue); transform-origin:left; transform:scaleX(var(--focus,0));
@@ -421,6 +443,76 @@ footer h2 { font-size: clamp(3rem, 10.1vw, 15rem) }
   .cinema details[open]::before { transform:none }
   .cinema .sample > * { animation-play-state:paused }
   .cinema :is(summary:hover,summary:focus-visible,details[open] summary) .sample > * { animation-play-state:running }
+  .cinema #showcase .rule { margin-bottom:min(2.6vw,2.8svh) }
+  .cinema #showcase #showcase-title { font-size:min(clamp(3.2rem,6.45vw,7.1rem),10.2svh) }
+  .cinema #showcase .section-head { margin-bottom:2svh }
+  .cinema .tab-row { margin-bottom:min(22px,2svh) }
+  .cinema .toolbar { height:clamp(40px,5.4svh,63px) }
+  /* Reserve the section label and both captions on short laptops. */
+  @media (max-height:734px) {
+    .cinema .stage { height:max(332px,100svh - 344px) }
+    .cinema .team { width:min(84%,86svh) }
+  }
+  .cinema .ticker div { animation:none }
+  .cinema .contact-frame {
+    display:flex; flex-direction:column; min-height:calc(100svh - var(--stage-head) - var(--stage-foot));
+  }
+  .cinema #contact h2 { font-size:min(10.1vw,17svh,15rem) }
+  .cinema .socials { margin-block:min(5svh,75px) min(3svh,50px); position:relative }
+  .cinema .footline { padding-block:min(2.5svh,35px) }
+  /* The mechanical details are painted behind the copy, in the same scene. */
+  .cinema .art { right:-4%; left:41% }
+  .cinema #chrome { position:relative }
+  .cinema .dial {
+    display:block; position:absolute; width:88%; aspect-ratio:1; left:50%; top:50%;
+    translate:-50% -50%; border-radius:50%; border:1px solid #678bff3a;
+    background:radial-gradient(closest-side,#0c348556,transparent);
+  }
+  .cinema .hero-dial { width:min(80%,85svh); border-color:#698aff2b }
+  .dial::before,.dial::after { content:""; position:absolute; inset:-2%; border-radius:50% }
+  .dial::before {
+    background:repeating-conic-gradient(#93afffaf 0deg .24deg,transparent .28deg 3deg);
+    mask-image:radial-gradient(closest-side,transparent 98%,black 98.2%);
+  }
+  .dial::after { inset:6%; border:1px dashed #7f9fff38 }
+  .cinema .team { position:relative }
+  .cinema .threads { display:block; position:absolute; top:0; left:calc(50% - 52vw); width:104vw; height:78%; opacity:.8 }
+  .cinema .person { position:relative }
+  .cinema .portrait::before {
+    position:absolute; content:""; inset:0 0 auto; height:2px; background:#b7d5ff;
+    box-shadow:0 0 15px 4px var(--blue); z-index:2; transform:translateY(var(--scan,0));
+    opacity:var(--beam,0); pointer-events:none;
+  }
+  .cinema .installation {
+    display:block; position:absolute; aspect-ratio:1; right:-1%; top:50%;
+    width:min(39%,61svh); background:radial-gradient(closest-side,#10296a85,transparent);
+  }
+  .cinema .installation canvas { position:absolute; inset:0; width:100%; height:100% }
+  .cinema .service-object { top:54%; right:-1.6% }
+  .cinema .service-frame.has-model .services { width:61% }
+  .cinema .service-frame.has-model .sample { display:none }
+  .cinema .service-frame.has-model summary { font-size:min(3.36vw,6svh,4.7rem) }
+  .cinema .service-frame.has-model .services details { padding-right:.3rem }
+  .cinema .services:has(summary:hover) details:not(:hover,:open) { color:white !important }
+  .cinema .services:has(summary:hover) details:not(:hover,:open)::before { opacity:0 }
+  .cinema .services summary:hover { color:#86a7ff }
+  .cinema .contact-object { width:min(38%,46svh); right:1%; top:49%; z-index:-1 }
+  .cinema .sheets { display:block; position:absolute; inset:0; perspective:1100px }
+  .sheets i {
+    display:block; position:absolute; inset:0; border:1px solid #89acffa3; border-radius:clamp(12px,1.45vw,32px);
+    background:linear-gradient(115deg,#254adf91,#10245a55 40%,#070d1d);
+  }
+  .cinema .screen { position:relative }
+  .cinema .film-slot:not(.on-stage) :is(.hero-photo,.spark,.event-strip div,.product img,.folio-photo img,.waves i,.sim-btn),
+  .cinema .film-slot:not(.on-stage) .scroll-link i::after { animation-play-state:paused }
+  .cinema .line-inner,.cinema .word { transform-origin:left bottom }
+  .cinema .line-mask { isolation:isolate }
+  .cinema .chapter [data-count] { font-variant-numeric:tabular-nums }
+  /* Do not inherit visibility:hidden into GSAP's autoAlpha start values. */
+  .cinema .film-slot:not(.on-stage) { pointer-events:none; opacity:0 }
+  .cinema [inert] { pointer-events:none }
+  .motion:not(.cinema).keyboard :is(.lead-cta,.hero-foot,.tab-row,.theatre,.services details,.socials,.footline) { visibility:visible !important }
+  .motion:not(.cinema).keyboard :is(.lead-cta,.hero-foot,.tab-row,.theatre,.services details,.socials,.footline):has(:focus-visible) { opacity:1 !important }
   .motion .scene.active .layer,.motion .scene.active .sim-top { animation:rise .75s .1s var(--curve) backwards }
   .motion .scene.active .folio-photo { animation:open-photo 1.12s var(--curve) }
   @keyframes rise { from { opacity:0; translate:0 16px } }
@@ -477,7 +569,7 @@ footer h2 { font-size: clamp(3rem, 10.1vw, 15rem) }
   .rule { margin-bottom:36px }
   h2 { font-size:clamp(2.4rem,11.7vw,5.25rem) }
   .team { grid-template-columns:1fr; gap:42px }
-  .person:nth-child(2) { margin-top:0 }
+  .person + .person { margin-top:0 }
   figcaption { margin-top:16px }
   figcaption p { margin-top:5px }
   summary { font-size:clamp(1.47rem,6.45vw,2.4rem); padding-block:.86em }
@@ -528,7 +620,6 @@ footer h2 { font-size: clamp(3rem, 10.1vw, 15rem) }
   .chart-head h3 { font-size:1.07em }
   .kpi { margin-block:.8em; font-size:clamp(1.65rem,8.7cqw,2.6rem) }
   .axis { font-size:.63rem }
-  .ticker { margin-top:75px }
   footer h2 { font-size:11.6vw }
   .socials { gap:8px }
   .socials a { padding:.85em 1em; font-size:.875rem; gap:7px }

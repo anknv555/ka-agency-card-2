@@ -18,11 +18,11 @@
   <link rel="preload" href="assets/fonts/inter-tight-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/vendor/lenis.css">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=7">
   <script defer src="assets/vendor/gsap.min.js"></script>
   <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
   <script defer src="assets/vendor/lenis.min.js"></script>
-  <script defer src="script.js?v=5"></script>
+  <script defer src="script.js?v=7"></script>
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -53,180 +53,210 @@
     <button class="menu" aria-label="Открыть меню" aria-controls="nav" aria-expanded="false"><i></i><i></i></button>
   </header>
   <main>
-    <div class="story" id="home">
-      <section class="hero" aria-labelledby="headline">
-        <div class="art">
-          <canvas id="chrome" tabindex="0" role="img" aria-label="Скульптура из синего стекла и металла. Вращайте мышью, пальцем или стрелками. Home возвращает исходный ракурс."></canvas>
-        </div>
-        <div class="hero-copy">
-          <div class="eyebrow mono"><i class="spark"></i>Digital-агентство K&amp;A</div>
-          <h1 id="headline" data-split>Сайты для<br>бизнеса<span class="accent">.</span></h1>
-          <p>Мы — Константин и Андрей. Нам по <span data-count="17">17</span> лет.<br>Создаём лендинги, интернет-магазины<br>и веб-приложения.</p>
-          <div class="lead-cta"><a class="pill primary magnetic" href="#showcase">Живое превью <svg class="arrow se" aria-hidden="true"><use href="#arrow"/></svg></a></div>
-        </div>
-        <div class="hero-foot">
-          <a href="#about" class="scroll-link mono"><i aria-hidden="true"></i>Листайте вниз</a>
-          <button class="sound mono" aria-pressed="false" aria-label="Звук"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i><span>Звук выкл</span></button>
+    <div class="film-slot">
+      <div class="story" id="home">
+        <section class="hero" aria-labelledby="headline">
+          <div class="art">
+            <div class="dial hero-dial" aria-hidden="true"></div>
+            <canvas id="chrome" tabindex="0" role="img" aria-label="Скульптура из синего стекла и металла. Вращайте мышью, пальцем или стрелками. Home возвращает исходный ракурс."></canvas>
+          </div>
+          <div class="hero-copy">
+            <div class="eyebrow mono"><i class="spark"></i>Digital-агентство K&amp;A</div>
+            <h1 id="headline" data-split>Сайты для<br>бизнеса<span class="accent">.</span></h1>
+            <p>Мы — Константин и Андрей. Нам по <span data-count="17">17</span> лет.<br>Создаём лендинги, интернет-магазины<br>и веб-приложения.</p>
+            <div class="lead-cta"><a class="pill primary magnetic" href="#showcase">Живое превью <svg class="arrow se" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          </div>
+          <div class="hero-foot">
+            <a href="#about" class="scroll-link mono"><i aria-hidden="true"></i>Листайте вниз</a>
+            <button class="sound mono" aria-pressed="false" aria-label="Звук"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i><span>Звук выкл</span></button>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="film-slot">
+      <section id="about" class="chapter" aria-labelledby="about-title">
+        <div class="film-surface">
+          <div class="about-frame">
+            <div class="rule mono"><span>01 / 04</span><span>О нас</span><i></i></div>
+            <div class="section-head">
+              <h2 id="about-title" data-split>Команда K&amp;A<span class="accent">.</span></h2>
+              <p class="reveal">Мы вдвоём ведём проект от первой встречи до запуска. Сначала разбираемся, что ваш клиент хочет найти на сайте. Затем собираем прототип и показываем, как он работает на компьютере и телефоне.</p>
+            </div>
+            <div class="team">
+              <canvas class="threads" width="2400" height="800" aria-hidden="true"></canvas>
+              <figure class="person">
+                <div class="portrait"><picture><source srcset="assets/photo-1.webp" type="image/webp"><img src="assets/photo-1.png" width="1122" height="1402" loading="lazy" decoding="async" alt="Константин, сооснователь K&amp;A"></picture></div>
+                <figcaption><div><h3 data-split>Константин</h3><p>Разработка / Front-end</p></div><span class="mono"><b data-count="17">17</b> лет</span></figcaption>
+              </figure>
+              <figure class="person">
+                <div class="portrait"><picture><source srcset="assets/photo-2.webp" type="image/webp"><img src="assets/photo-2.png" width="1086" height="1448" loading="lazy" decoding="async" alt="Андрей, сооснователь K&amp;A"></picture></div>
+                <figcaption><div><h3 data-split>Андрей</h3><p>Дизайн / Интерактив</p></div><span class="mono"><b data-count="17">17</b> лет</span></figcaption>
+              </figure>
+            </div>
+          </div>
         </div>
       </section>
     </div>
-    <section id="about" class="chapter" aria-labelledby="about-title">
-      <div class="rule mono"><span>01 / 04</span><span>О нас</span><i></i></div>
-      <div class="section-head">
-        <h2 id="about-title" data-split>Команда K&amp;A<span class="accent">.</span></h2>
-        <p class="reveal">Мы вдвоём ведём проект от первой встречи до запуска. Сначала разбираемся, что ваш клиент хочет найти на сайте. Затем собираем прототип и показываем, как он работает на компьютере и телефоне.</p>
-      </div>
-      <div class="team">
-        <figure class="person">
-          <div class="portrait"><picture><source srcset="assets/photo-1.webp" type="image/webp"><img src="assets/photo-1.png" width="1122" height="1402" loading="lazy" decoding="async" alt="Константин, сооснователь K&amp;A"></picture></div>
-          <figcaption><div><h3 data-split>Константин</h3><p>Разработка / Front-end</p></div><span class="mono"><b data-count="17">17</b> лет</span></figcaption>
-        </figure>
-        <figure class="person">
-          <div class="portrait"><picture><source srcset="assets/photo-2.webp" type="image/webp"><img src="assets/photo-2.png" width="1086" height="1448" loading="lazy" decoding="async" alt="Андрей, сооснователь K&amp;A"></picture></div>
-          <figcaption><div><h3 data-split>Андрей</h3><p>Дизайн / Интерактив</p></div><span class="mono"><b data-count="17">17</b> лет</span></figcaption>
-        </figure>
-      </div>
-    </section>
-    <section id="services" class="chapter" aria-labelledby="services-title">
-      <div class="service-frame">
-        <div class="rule mono"><span>02 / 04</span><span>Услуги</span><i></i></div>
-        <h2 id="services-title" data-split>Что мы умеем<span class="accent">.</span></h2>
-        <div class="services">
-          <details>
-            <summary><span>Сайты и лендинги</span>
-              <i class="sample building" aria-hidden="true"><img src="assets/showcase/arch.webp" alt="" loading="lazy"></i>
-            </summary>
-            <p>Продумываем путь от первого экрана до заявки. Пишем тексты, собираем страницы и подключаем нужные сервисы. <a href="#showcase" data-demo="0">Открыть лендинг ↘</a></p>
-          </details>
-          <details>
-            <summary><span>UI/UX и анимации</span>
-              <i class="sample interface" aria-hidden="true"><b></b><b></b><b></b></i>
-            </summary>
-            <p>Проверяем сценарии на прототипе. Настраиваем движение так, чтобы было понятно, что изменилось после нажатия и куда идти дальше. <a href="#showcase" data-demo="2">Посмотреть магазин ↘</a></p>
-          </details>
-          <details>
-            <summary><span>WebGL и интерактив</span>
-              <i class="sample sculpture" aria-hidden="true"><img src="assets/knot.webp" alt="" loading="lazy"></i>
-            </summary>
-            <p>Делаем объёмные сцены, интерактивные презентации и графику, которая реагирует на движение курсора. <a href="#showcase" data-demo="3">Открыть промо ↘</a></p>
-          </details>
-          <details>
-            <summary><span>Адаптив и производительность</span>
-              <i class="sample responsive" aria-hidden="true"><b></b></i>
-            </summary>
-            <p>Проверяем интерфейс на разных экранах, сжимаем изображения и снижаем нагрузку на мобильных устройствах. <a href="#showcase" data-demo="4">Попробовать приложение ↘</a></p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section id="showcase" class="chapter" aria-labelledby="showcase-title">
-      <div class="rule mono"><span>03 / 04</span><span>Live showcase</span><i></i></div>
-      <div class="section-head">
-        <h2 id="showcase-title" data-split>Живое превью<span class="accent">.</span></h2>
-        <p class="reveal">Так может выглядеть ваш проект.<br>Нажмите — посмотрите, как это работает.</p>
-      </div>
-      <div class="tab-row">
-        <div class="tabs" role="tablist" aria-label="Формат проекта">
-          <button class="magnetic" id="tab-0" role="tab" aria-controls="demo-0" aria-selected="true" tabindex="0">Лендинг</button>
-          <button class="magnetic" id="tab-1" role="tab" aria-controls="demo-1" aria-selected="false" tabindex="-1">Портфолио</button>
-          <button class="magnetic" id="tab-2" role="tab" aria-controls="demo-2" aria-selected="false" tabindex="-1">Магазин</button>
-          <button class="magnetic" id="tab-3" role="tab" aria-controls="demo-3" aria-selected="false" tabindex="-1">Промо-страница</button>
-          <button class="magnetic" id="tab-4" role="tab" aria-controls="demo-4" aria-selected="false" tabindex="-1">Веб-приложение</button>
-        </div>
-        <div class="steps">
-          <button class="magnetic" aria-label="Предыдущий проект"><svg class="arrow back" aria-hidden="true"><use href="#arrow"/></svg></button>
-          <button class="magnetic" aria-label="Следующий проект"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
-        </div>
-      </div>
-      <div class="theatre reveal">
-        <div class="screen">
-          <div class="toolbar mono">
-            <i aria-hidden="true"></i><span id="site-name" aria-live="polite">Aeris / Резиденции</span><span class="position">01 / 05</span>
-          </div>
-          <div class="stage">
-            <article id="demo-0" class="scene villas active" role="tabpanel" aria-labelledby="tab-0" data-name="Aeris / Резиденции">
-              <img src="assets/showcase/arch.webp" alt="Белая вилла над водой в сумерках" width="1672" height="941" class="hero-photo" decoding="async" loading="lazy">
-              <div class="sim-top"><strong>AERIS</strong><span>Частные резиденции</span></div>
-              <div class="villa-copy layer">
-                <small class="mono">Сочи · Черноморское побережье</small>
-                <h3>Дом у воды</h3>
-                <button class="sim-btn" aria-expanded="false" aria-controls="plan">Планировка <span>↗</span></button>
-              </div>
-              <div class="plan" id="plan" hidden>
-                <div class="plan-head">Вилла № 01 <button aria-label="Закрыть планировку">×</button></div>
-                <svg viewBox="0 0 290 140" aria-label="План виллы с террасой" role="img">
-                  <g stroke="currentColor" stroke-width="2" fill="none"><path d="M10 10H280V110H156V130H10Z M95 10V68H10M95 95V130M190 10V74H280M230 10V47M230 63V74M190 98V110M42 68h24M104 10V30M104 45V68H95"/>
-                  <path opacity=".6" stroke-width="1" d="M17 16h52v40h-52zM28 16v40M197 16h26v27h-26zM198 50h26v18h-26zM240 16h34v42h-34zM263 16v42M17 86h46v33h-46zM17 104h46M118 23h56v17h-56zM121 64h45v9h-45zM164 121h116v10H164z"/></g>
-                </svg>
-                <div><b data-count="246">246</b> м² <span>3 спальни · Терраса</span></div>
-              </div>
-            </article>
-            <article id="demo-1" role="tabpanel" aria-labelledby="tab-1" class="scene editorial" data-name="Nika Volk / Фотография" hidden>
-              <div class="sim-top"><strong>NV®</strong><span>Избранные серии / 2025</span></div>
-              <div class="folio-photo"><img src="assets/showcase/portrait.webp" alt="Чёрно-белый модный портрет" loading="lazy" decoding="async"></div>
-              <h3 class="layer">Nika <em>Volk</em></h3>
-              <div class="folio-bottom"><span aria-live="polite">01 / Fashion</span><button>Следующая серия <span>→</span></button></div>
-            </article>
-            <article id="demo-2" role="tabpanel" aria-labelledby="tab-2" class="scene shop" data-name="Orbit / Магазин аудио" hidden>
-              <div class="sim-top"><strong>orbit<span>.</span></strong><span aria-live="polite">Корзина (0)</span></div>
-              <div class="product"><img src="assets/showcase/phones.webp" alt="Серебристые наушники Orbit One" loading="lazy" decoding="async"></div>
-              <div class="product-info layer">
-                <small class="mono">Беспроводные наушники</small>
-                <h3>Orbit One</h3>
-                <p>Активное шумоподавление.<br>До 40 часов музыки.</p>
-                <div class="price">24 990 ₽</div>
-                <button class="sim-btn add">В корзину <span>+</span></button>
-                <div class="qty" hidden><button aria-label="Убрать один товар">−</button><output aria-label="Количество">1</output><button aria-label="Добавить один товар">+</button></div>
-              </div>
-            </article>
-            <article id="demo-3" role="tabpanel" aria-labelledby="tab-3" class="scene festival" data-name="Фаза / Фестиваль" hidden>
-              <div class="sim-top"><strong>ФЕСТИВАЛЬ ЦИФРОВОГО ИСКУССТВА</strong><span>Москва / 18 июля</span></div>
-              <div class="waves" aria-hidden="true"></div>
-              <div class="event-copy layer">
-                <h3>ФАЗА<sup>26</sup></h3>
-                <div class="lineup" hidden>18:00 &nbsp; Свет / AV-шоу<br>20:00 &nbsp; Сигнал / Live<br>22:30 &nbsp; Поле / DJ-сет</div>
-                <button class="sim-btn" aria-expanded="false">Программа <span>↗</span></button>
-              </div>
-              <div class="event-strip mono" aria-hidden="true"><div>МУЗЫКА ＋ СВЕТ ＋ НОВЫЕ МЕДИА ＋ МУЗЫКА ＋ СВЕТ ＋ НОВЫЕ МЕДИА ＋ </div></div>
-            </article>
-            <article id="demo-4" role="tabpanel" aria-labelledby="tab-4" class="scene analytics" data-name="Pulse / Аналитика" hidden>
-              <div class="sim-top"><strong><i></i> Pulse</strong><span>Обзор продаж</span></div>
-              <div class="board">
-                <div class="chart-head"><h3>Выручка</h3><div role="group" aria-label="Период"><button aria-pressed="true">7 дней</button><button aria-pressed="false">30 дней</button></div></div>
-                <div class="kpi"><b data-count="468250">468 250</b> ₽ <small>↗ <span data-count="18.6" data-decimals="1">18,6</span>%</small></div>
-                <svg role="img" aria-label="График выручки за 7 дней" viewBox="0 0 640 140" preserveAspectRatio="none">
-                  <defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="#3a6bff" stop-opacity=".55"/><stop offset="1" stop-color="#3a6bff" stop-opacity="0"/></linearGradient></defs>
-                  <path d="M0 10H640M0 50H640M0 90H640M0 130H640" fill="none" stroke="#ffffff20" stroke-dasharray="3 4"/>
-                  <path class="area" fill="url(#area)"/>
-                  <path class="curve" fill="none" stroke="#618cff" stroke-width="2.5" pathLength="1"/>
-                </svg>
-                <div class="axis mono"></div>
-              </div>
-            </article>
+    <div class="film-slot">
+      <section id="services" class="chapter" aria-labelledby="services-title">
+        <div class="film-surface">
+          <div class="service-frame">
+            <div class="rule mono"><span>02 / 04</span><span>Услуги</span><i></i></div>
+            <h2 id="services-title" data-split>Что мы умеем<span class="accent">.</span></h2>
+            <div class="installation service-object" aria-hidden="true">
+              <div class="dial"></div>
+              <canvas></canvas>
+            </div>
+            <div class="services">
+              <details>
+                <summary><span>Сайты и лендинги</span>
+                  <i class="sample building" aria-hidden="true"><img src="assets/showcase/arch.webp" alt="" loading="lazy"></i>
+                </summary>
+                <p>Продумываем путь от первого экрана до заявки. Пишем тексты, собираем страницы и подключаем нужные сервисы. <a href="#showcase" data-demo="0">Открыть лендинг ↘</a></p>
+              </details>
+              <details>
+                <summary><span>UI/UX и анимации</span>
+                  <i class="sample interface" aria-hidden="true"><b></b><b></b><b></b></i>
+                </summary>
+                <p>Проверяем сценарии на прототипе. Настраиваем движение так, чтобы было понятно, что изменилось после нажатия и куда идти дальше. <a href="#showcase" data-demo="2">Посмотреть магазин ↘</a></p>
+              </details>
+              <details>
+                <summary><span>WebGL и интерактив</span>
+                  <i class="sample sculpture" aria-hidden="true"><img src="assets/knot.webp" alt="" loading="lazy"></i>
+                </summary>
+                <p>Делаем объёмные сцены, интерактивные презентации и графику, которая реагирует на движение курсора. <a href="#showcase" data-demo="3">Открыть промо ↘</a></p>
+              </details>
+              <details>
+                <summary><span>Адаптив и производительность</span>
+                  <i class="sample responsive" aria-hidden="true"><b></b></i>
+                </summary>
+                <p>Проверяем интерфейс на разных экранах, сжимаем изображения и снижаем нагрузку на мобильных устройствах. <a href="#showcase" data-demo="4">Попробовать приложение ↘</a></p>
+              </details>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-  </main>
-  <div class="ticker" aria-hidden="true">
-    <div><span>K&amp;A <b>•</b> WE BUILD WEBSITES <b>•</b> ЛЕНДИНГИ <b>•</b> WEBGL <b>•</b> DIGITAL <b>•</b> </span></div>
-  </div>
-  <footer id="contact" class="chapter" aria-labelledby="contact-title">
-    <div class="contact-frame">
-      <div class="rule mono"><span>04 / 04</span><span>Контакты</span><i></i></div>
-      <h2 id="contact-title" data-split>Давайте обсудим<br>ваш проект<span class="accent">.</span></h2>
-      <!-- Замените адреса Telegram и почты на рабочие контакты. -->
-      <div class="socials reveal">
-        <a class="pill primary magnetic" href="https://t.me/" target="_blank" rel="noopener">Telegram <svg class="arrow ne" aria-hidden="true"><use href="#arrow"/></svg></a>
-        <a class="pill magnetic" href="mailto:hello@example.com">Email <svg class="arrow ne" aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-      <div class="footline">
-        <a class="mark" href="#home" aria-label="K&amp;A — в начало"><img src="assets/logo.png" alt="K&amp;A Digital"></a>
-        <small>© 2025 K&amp;A · Константин &amp; Андрей</small>
-        <a class="mono" href="#home">Наверх ↑</a>
-      </div>
+      </section>
     </div>
-  </footer>
+
+    <div class="film-slot">
+      <section id="showcase" class="chapter" aria-labelledby="showcase-title">
+        <div class="film-surface">
+          <div class="showcase-frame">
+            <div class="rule mono"><span>03 / 04</span><span>Live showcase</span><i></i></div>
+            <div class="section-head">
+              <h2 id="showcase-title" data-split>Живое превью<span class="accent">.</span></h2>
+              <p class="reveal">Так может выглядеть ваш проект.<br>Нажмите — посмотрите, как это работает.</p>
+            </div>
+            <div class="tab-row">
+              <div class="tabs" role="tablist" aria-label="Формат проекта">
+                <button class="magnetic" id="tab-0" role="tab" aria-controls="demo-0" aria-selected="true" tabindex="0">Лендинг</button>
+                <button class="magnetic" id="tab-1" role="tab" aria-controls="demo-1" aria-selected="false" tabindex="-1">Портфолио</button>
+                <button class="magnetic" id="tab-2" role="tab" aria-controls="demo-2" aria-selected="false" tabindex="-1">Магазин</button>
+                <button class="magnetic" id="tab-3" role="tab" aria-controls="demo-3" aria-selected="false" tabindex="-1">Промо-страница</button>
+                <button class="magnetic" id="tab-4" role="tab" aria-controls="demo-4" aria-selected="false" tabindex="-1">Веб-приложение</button>
+              </div>
+              <div class="steps">
+                <button class="magnetic" aria-label="Предыдущий проект"><svg class="arrow back" aria-hidden="true"><use href="#arrow"/></svg></button>
+                <button class="magnetic" aria-label="Следующий проект"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+              </div>
+            </div>
+            <div class="theatre reveal">
+              <div class="sheets" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="screen">
+                <div class="toolbar mono">
+                  <i aria-hidden="true"></i><span id="site-name" aria-live="polite">Aeris / Резиденции</span><span class="position">01 / 05</span>
+                </div>
+                <div class="stage">
+                  <article id="demo-0" class="scene villas active" role="tabpanel" aria-labelledby="tab-0" data-name="Aeris / Резиденции">
+                    <img src="assets/showcase/arch.webp" alt="Белая вилла над водой в сумерках" width="1672" height="941" class="hero-photo" decoding="async" loading="lazy">
+                    <div class="sim-top"><strong>AERIS</strong><span>Частные резиденции</span></div>
+                    <div class="villa-copy layer">
+                      <small class="mono">Сочи · Черноморское побережье</small>
+                      <h3>Дом у воды</h3>
+                      <button class="sim-btn" aria-expanded="false" aria-controls="plan">Планировка <span>↗</span></button>
+                    </div>
+                    <div class="plan" id="plan" hidden>
+                      <div class="plan-head">Вилла № 01 <button aria-label="Закрыть планировку">×</button></div>
+                      <svg viewBox="0 0 290 140" aria-label="План виллы с террасой" role="img">
+                        <g stroke="currentColor" stroke-width="2" fill="none"><path d="M10 10H280V110H156V130H10Z M95 10V68H10M95 95V130M190 10V74H280M230 10V47M230 63V74M190 98V110M42 68h24M104 10V30M104 45V68H95"/>
+                        <path opacity=".6" stroke-width="1" d="M17 16h52v40h-52zM28 16v40M197 16h26v27h-26zM198 50h26v18h-26zM240 16h34v42h-34zM263 16v42M17 86h46v33h-46zM17 104h46M118 23h56v17h-56zM121 64h45v9h-45zM164 121h116v10H164z"/></g>
+                      </svg>
+                      <div><b data-count="246">246</b> м² <span>3 спальни · Терраса</span></div>
+                    </div>
+                  </article>
+                  <article id="demo-1" role="tabpanel" aria-labelledby="tab-1" class="scene editorial" data-name="Nika Volk / Фотография" hidden>
+                    <div class="sim-top"><strong>NV®</strong><span>Избранные серии / 2025</span></div>
+                    <div class="folio-photo"><img src="assets/showcase/portrait.webp" alt="Чёрно-белый модный портрет" loading="lazy" decoding="async"></div>
+                    <h3 class="layer">Nika <em>Volk</em></h3>
+                    <div class="folio-bottom"><span aria-live="polite">01 / Fashion</span><button>Следующая серия <span>→</span></button></div>
+                  </article>
+                  <article id="demo-2" role="tabpanel" aria-labelledby="tab-2" class="scene shop" data-name="Orbit / Магазин аудио" hidden>
+                    <div class="sim-top"><strong>orbit<span>.</span></strong><span aria-live="polite">Корзина (0)</span></div>
+                    <div class="product"><img src="assets/showcase/phones.webp" alt="Серебристые наушники Orbit One" loading="lazy" decoding="async"></div>
+                    <div class="product-info layer">
+                      <small class="mono">Беспроводные наушники</small>
+                      <h3>Orbit One</h3>
+                      <p>Активное шумоподавление.<br>До 40 часов музыки.</p>
+                      <div class="price">24 990 ₽</div>
+                      <button class="sim-btn add">В корзину <span>+</span></button>
+                      <div class="qty" hidden><button aria-label="Убрать один товар">−</button><output aria-label="Количество">1</output><button aria-label="Добавить один товар">+</button></div>
+                    </div>
+                  </article>
+                  <article id="demo-3" role="tabpanel" aria-labelledby="tab-3" class="scene festival" data-name="Фаза / Фестиваль" hidden>
+                    <div class="sim-top"><strong>ФЕСТИВАЛЬ ЦИФРОВОГО ИСКУССТВА</strong><span>Москва / 18 июля</span></div>
+                    <div class="waves" aria-hidden="true"></div>
+                    <div class="event-copy layer">
+                      <h3>ФАЗА<sup>26</sup></h3>
+                      <div class="lineup" hidden>18:00 &nbsp; Свет / AV-шоу<br>20:00 &nbsp; Сигнал / Live<br>22:30 &nbsp; Поле / DJ-сет</div>
+                      <button class="sim-btn" aria-expanded="false">Программа <span>↗</span></button>
+                    </div>
+                    <div class="event-strip mono" aria-hidden="true"><div>МУЗЫКА ＋ СВЕТ ＋ НОВЫЕ МЕДИА ＋ МУЗЫКА ＋ СВЕТ ＋ НОВЫЕ МЕДИА ＋ </div></div>
+                  </article>
+                  <article id="demo-4" role="tabpanel" aria-labelledby="tab-4" class="scene analytics" data-name="Pulse / Аналитика" hidden>
+                    <div class="sim-top"><strong><i></i> Pulse</strong><span>Обзор продаж</span></div>
+                    <div class="board">
+                      <div class="chart-head"><h3>Выручка</h3><div role="group" aria-label="Период"><button aria-pressed="true">7 дней</button><button aria-pressed="false">30 дней</button></div></div>
+                      <div class="kpi"><b data-count="468250">468 250</b> ₽ <small>↗ <span data-count="18.6" data-decimals="1">18,6</span>%</small></div>
+                      <svg role="img" aria-label="График выручки за 7 дней" viewBox="0 0 640 140" preserveAspectRatio="none">
+                        <defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="#3a6bff" stop-opacity=".55"/><stop offset="1" stop-color="#3a6bff" stop-opacity="0"/></linearGradient></defs>
+                        <path d="M0 10H640M0 50H640M0 90H640M0 130H640" fill="none" stroke="#ffffff20" stroke-dasharray="3 4"/>
+                        <path class="area" fill="url(#area)"/>
+                        <path class="curve" fill="none" stroke="#618cff" stroke-width="2.5" pathLength="1"/>
+                      </svg>
+                      <div class="axis mono"></div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div class="film-slot final-slot">
+    <footer id="contact" class="chapter" aria-labelledby="contact-title">
+      <div class="film-surface">
+        <div class="contact-frame">
+          <div class="ticker" aria-hidden="true">
+            <div><span>K&amp;A <b>•</b> WE BUILD WEBSITES <b>•</b> ЛЕНДИНГИ <b>•</b> WEBGL <b>•</b> DIGITAL <b>•</b> </span></div>
+          </div>
+          <div class="rule mono"><span>04 / 04</span><span>Контакты</span><i></i></div>
+          <div class="installation contact-object" aria-hidden="true"><canvas></canvas></div>
+          <h2 id="contact-title" data-split>Давайте обсудим<br>ваш проект<span class="accent">.</span></h2>
+          <!-- Замените адреса Telegram и почты на рабочие контакты. -->
+          <div class="socials reveal">
+            <a class="pill primary magnetic" href="https://t.me/" target="_blank" rel="noopener">Telegram <svg class="arrow ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="pill magnetic" href="mailto:hello@example.com">Email <svg class="arrow ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+          <div class="footline">
+            <a class="mark" href="#home" aria-label="K&amp;A — в начало"><img src="assets/logo.png" alt="K&amp;A Digital"></a>
+            <small>© 2025 K&amp;A · Константин &amp; Андрей</small>
+            <a class="mono" href="#home">Наверх ↑</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
 </body>
 </html>
