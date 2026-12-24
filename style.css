@@ -122,3 +122,30 @@ footer .strip{margin-inline:calc(-1 * var(--edge))}
  .credits{flex-wrap:wrap;font-size:9px;gap:12px}
  .credits .logo{width:58px}
 }
+@media(max-width:800px) and (min-height:520px){
+ .motion #team{overflow:visible}
+ .motion #team article{position:sticky;top:0;background:#fff;display:flex;flex-direction:column;min-height:100svh}
+ .motion #team img{position:absolute;height:100%;object-position:center 25%}
+ .motion .bio{margin-top:auto;position:relative}
+ .motion #services{z-index:1}
+ .pinned .rail article{padding:5svh var(--edge) 17svh;border:none;gap:3svh}
+ .pinned .caption{flex-direction:column;gap:7svh;text-align:center}
+ .pinned .caption p{min-height:3.75em;max-width:19em}
+ .pinned .glyph{width:min(36vw,21svh)}
+ .pinned .controls{left:var(--edge);bottom:4svh;justify-content:space-between;border-top:1px solid var(--line);padding-top:2svh}
+ .controls button{font-size:26px;width:50px;height:46px;touch-action:manipulation}
+ .pinned .controls button:hover{translate:none}
+}
+@media(max-width:800px){
+ .motion #manifest h2 span{overflow-wrap:anywhere}
+ .links .cta{gap:1em}
+}
+@media(max-width:800px) and (min-height:520px){
+ .motion #team img{height:calc(100% - 120px);object-position:center 30%}
+ .pinned .rail h2{max-height:24svh}
+}
+@media(max-width:800px) and (min-height:520px) and (max-height:640px){
+ .pinned .glyph{width:16svh}
+ .pinned .caption{gap:5svh}
+ .pinned .rail article{padding-bottom:20svh}
+}

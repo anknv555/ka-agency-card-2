@@ -44,11 +44,11 @@ function fit(){
    const width=t.matches('h1')?innerWidth*(innerWidth<=800?.889:.548):
      t.closest('.bio')?innerWidth*(innerWidth<=800?.87:.42):t.parentElement.clientWidth-2*parseFloat(getComputedStyle(t.parentElement).paddingLeft);
    const max=Math.max(...[...t.children].map(s=>{const r=document.createRange();r.selectNodeContents(s);return r.getBoundingClientRect().width}));
-   if(max>0)t.style.fontSize=parseFloat(getComputedStyle(t).fontSize)*width/max*(t.closest('#manifest')?.99:.985)+'px';
+   if(max>0)t.style.fontSize=Math.min(innerWidth<=800&&t.closest(".rail")?innerHeight*.22:Infinity,parseFloat(getComputedStyle(t).fontSize)*width/max*(t.closest('#manifest')?.99:.985))+'px';
  });
 }
 let lenis,route;
-function seek(y){if(lenis)lenis.scrollTo(y,{duration:1.05});else window.scrollTo(0,y)}
+function seek(y){if(lenis)lenis.scrollTo(y,{duration:1.05});else window.scrollTo({top:y,behavior:route?'smooth':'instant'})}
 all('a[href^="#"]').forEach(a=>a.onclick=e=>{
  if(e.ctrlKey||e.metaKey)return;
  e.preventDefault();const target=$(a.hash);
@@ -89,12 +89,14 @@ function loader(done){
    out.textContent=String(v.n===100?100:Math.min(99,Math.floor(v.n+Math.random()*4))).padStart(3,'0')+'%';
  }},0).call(done,[],1.32).fromTo(intro,{yPercent:0},{yPercent:-101,duration:.68,ease:'power4.inOut'},1.18);
 }
-function horizontal(){
+function horizontal(mobile=false){
  const wrap=$('#services'),rail=$('.rail'),btn=all('.controls button');
  wrap.classList.add('pinned');
  const dist=()=>wrap.clientWidth*(panels.length-1);
  // One viewport per panel. The same playhead reverses text, art and numbering.
- const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:wrap,pin:true,start:'top top',end:()=>'+='+dist(),scrub:.65,invalidateOnRefresh:true}});
+ const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:wrap,pin:true,start:'top top',end:()=>'+='+(mobile?Math.max(innerHeight*.67,wrap.clientWidth)*4:dist()),
+   scrub:mobile?.24:.65,
+   snap:mobile?{snapTo:.25,directional:false,inertia:false,delay:.14,duration:{min:.15,max:.38},ease:'power2.out'}:false,invalidateOnRefresh:true}});
  route=tl.scrollTrigger;
  tl.fromTo(rail,{x:0},{x:()=>-dist(),duration:4},0);
  panels.forEach((p,i)=>{
@@ -114,6 +116,45 @@ function horizontal(){
    scramble(panels[i].querySelector('small'));
  }
  tl.eventCallback('onUpdate',number);number();
+}
+// Native vertical scrolling drives the mobile timeline. A sideways flick
+// moves to the adjacent stop without intercepting vertical touch gestures.
+function mobileMotion(signal){
+ const services=$('#services');
+ const reveal=t=>ScrollTrigger.create({trigger:t,start:'top 94%',animation:letters(t),once:true});
+ if(innerHeight>=520){
+   horizontal(true);
+   let start;
+   services.addEventListener('touchstart',e=>{
+     start=e.touches.length===1?e.touches[0]:null;
+   },{passive:true,signal});
+   services.addEventListener('touchend',e=>{
+     if(!start||!route)return;
+     const end=e.changedTouches[0], dx=end.clientX-start.clientX, dy=end.clientY-start.clientY;
+     start=null;
+     if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.5){
+       const index=gsap.utils.clamp(0,4,Math.round(route.progress*4)-Math.sign(dx));
+       seek(route.start+(route.end-route.start)*index/4);
+     }
+   },{passive:true,signal});
+ }else panels.forEach(p=>reveal(p.querySelector('h2')));
+ gsap.fromTo(canvas,{rotation:0,scale:1},{rotation:85,scale:.76,ease:'none',
+   scrollTrigger:{trigger:'#home',start:'top top',end:'bottom top',scrub:.25}});
+ all('#team article').forEach((card,i)=>{
+   const photo=card.querySelector('img');
+   gsap.fromTo(photo,{scale:1.16,xPercent:i?5:-5},{scale:1,xPercent:0,ease:'none',
+     scrollTrigger:{trigger:card,start:'top bottom',end:'top top',scrub:.35}});
+   reveal(card.querySelector('h2'));
+   gsap.fromTo(card.querySelectorAll('.role,p'),{opacity:0,y:20},{opacity:1,y:0,duration:.65,stagger:.09,ease:'power3.out',
+     scrollTrigger:{trigger:card.querySelector('.bio'),start:'top 93%',once:true}});
+ });
+ all('#manifest h2 span').forEach(row=>{
+   gsap.fromTo(row,{clipPath:'inset(0 100% 0 0)',x:15},{clipPath:'inset(0 0% 0 0)',x:0,ease:'power2.out',
+     scrollTrigger:{trigger:row,start:'top 95%',end:'top 65%',scrub:.22}});
+ });
+ reveal($('footer h2'));
+ gsap.fromTo(all('.links a'),{opacity:0,y:25},{opacity:1,y:0,duration:.62,stagger:.11,ease:'power3.out',
+   scrollTrigger:{trigger:'.links',start:'top 94%',once:true}});
 }
 function pointer(signal){
  const cursor=$('#cursor');
@@ -155,15 +196,14 @@ document.fonts.ready.then(()=>{
  gsap.registerPlugin(ScrollTrigger);gsap.ticker.lagSmoothing(0);
  ScrollTrigger.config({ignoreMobileResize:true});
  let first=true;
- gsap.matchMedia().add({motion:'(prefers-reduced-motion:no-preference)',desktop:'(min-width:801px) and (hover:hover) and (pointer:fine)'},context=>{
+ gsap.matchMedia().add({motion:'(prefers-reduced-motion:no-preference)',tall:'(min-height:520px)',compact:'(max-width:800px)',desktop:'(min-width:801px) and (hover:hover) and (pointer:fine)'},context=>{
    if(!context.conditions.motion)return;
    const desk=context.conditions.desktop,ctrl=new AbortController(),signal=ctrl.signal;
    document.body.classList.add('motion');
-   const obs=new IntersectionObserver(events=>events.forEach(e=>{
-     if(e.isIntersecting){e.target.getAnimations().forEach(a=>a.play());obs.unobserve(e.target)}
-   }));
+   titles.filter(t=>desk||!t.closest('#manifest')).forEach(split);
+   fit();
    if(desk){
-     titles.forEach(split);fit();
+
      horizontal();
      pointer(signal);
      titles.filter(t=>!t.closest('#services')&&!t.matches('h1')).forEach(t=>{
@@ -184,12 +224,9 @@ document.fonts.ready.then(()=>{
      gsap.fromTo('#manifest h2',{filter:'blur(3px)'},{filter:'blur(0px)',scrollTrigger:{trigger:'#manifest',start:'top bottom',end:'top 76%',scrub:true}});
      gsap.fromTo(canvas,{rotation:0},{rotation:58,ease:'none',scrollTrigger:{trigger:'#home',start:'top top',end:'bottom top',scrub:true}});
    }else{
-     all('#team article,.rail article,#manifest h2,footer h2,.links').forEach(el=>{
-       const a=el.animate([{opacity:0,transform:'translateY(26px)'},{opacity:1,transform:'none'}],{duration:610,easing:'cubic-bezier(.16,.88,.25,1)',fill:'backwards'});
-       a.pause();obs.observe(el);signal.addEventListener('abort',()=>a.cancel());
-     });
+     mobileMotion(signal);
    }
-   const hero=desk?letters($('h1')):gsap.fromTo('h1',{opacity:0,y:20},{opacity:1,y:0,duration:.75,paused:true});
+   const hero=letters($('h1'));
    if(first){loader(()=>hero.play());first=false}else hero.progress(1);
    all('.rule').forEach(el=>gsap.fromTo(el,{scaleX:0},{scaleX:1,duration:.9,ease:'power4.out',scrollTrigger:{trigger:el,start:'top 93%',once:true}}));
    all('[data-code]').forEach(el=>{
@@ -212,7 +249,7 @@ document.fonts.ready.then(()=>{
    document.addEventListener('click',burst,{signal});
    ScrollTrigger.refresh();
    return ()=>{
-     ctrl.abort();obs.disconnect();gsap.ticker.remove(tick);lenis?.destroy();lenis=null;route=null;
+     ctrl.abort();gsap.ticker.remove(tick);lenis?.destroy();lenis=null;route=null;
      document.body.classList.remove('motion','custom');$('#services').classList.remove('pinned');
      all('h1 span,h2 span').forEach(s=>s.textContent=s.textContent);
      all('em').forEach(e=>e.textContent='17');
